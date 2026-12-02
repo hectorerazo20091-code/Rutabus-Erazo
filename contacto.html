@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaBus - Contacto</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #1a2d42;
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .logo span {
+      color: #e67e22;
+    }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a.active,
+    nav a:hover {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background-color: #ffffff;
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      color: #1a2d42;
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    button {
+      background-color: #e67e22;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #cf6d17;
+    }
+    .mensaje-ok {
+      display: none;
+      margin-top: 16px;
+      background-color: #ecfdf5;
+      border-left: 4px solid #10b981;
+      padding: 12px 14px;
+      color: #065f46;
+      border-radius: 4px;
+      font-size: 0.92rem;
+    }
+    footer {
+      background-color: #1a2d42;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 14px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Ruta<span>Bus</span></a>
+    <nav>
+      <a href="index.html">Rutas</a>
+      <a href="horarios.html">Horarios</a>
+      <a href="contacto.html" class="active">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Contáctanos</h1>
+      <p class="subtitle">Escríbenos si tienes dudas sobre las rutas.</p>
+
+      <form onsubmit="enviarFormulario(event)">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" required placeholder="Ingresa tu nombre">
+        </div>
+        <div class="field">
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" required placeholder="correo@unemi.edu.ec">
+        </div>
+        <div class="field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" required placeholder="Escribe tu consulta sobre los horarios"></textarea>
+        </div>
+        <button type="submit">Enviar</button>
+      </form>
+
+      <div class="mensaje-ok" id="mensajeOk">
+        Tu consulta ha sido registrada correctamente. Gracias por escribir a RutaBus.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    RutaBus · Prototipo del taller de Control de versiones
+  </footer>
+
+  <script>
+    function enviarFormulario(event) {
+      event.preventDefault();
+      document.getElementById('mensajeOk').style.display = 'block';
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
